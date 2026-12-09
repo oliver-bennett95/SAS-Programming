@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_eda_and_counts",
+  "source_file": "Telecom Project.sas",
+  "source_blob_sha": "c3e1bc6b27124131893447b16e1bd734834f2bb9",
+  "source_commit": "c0bedc7410b837a25699056fd6b618e0ba0a7fe7",
+  "notes": "Head/contents/freq/missing-value checks and active-vs-deactivated counts from the EDA section; the INFILE of the fixed-width file is replaced by 40 inline fixed-width mock rows read with the original INPUT statement; LIBNAME points to the working directory."
+}

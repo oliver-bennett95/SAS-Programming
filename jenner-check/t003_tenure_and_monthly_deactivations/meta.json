@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_tenure_and_monthly_deactivations",
+  "source_file": "Telecom Project.sas",
+  "source_blob_sha": "c3e1bc6b27124131893447b16e1bd734834f2bb9",
+  "source_commit": "c0bedc7410b837a25699056fd6b618e0ba0a7fe7",
+  "notes": "Tenure in days, PROC MEANS, monthly deactivation counts for 2000; same inline mock data as t001."
+}

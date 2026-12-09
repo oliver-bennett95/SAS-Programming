@@ -1,0 +1,147 @@
+                                               Browsing Head of Data Set         10:06 Wednesday, December 9, 2026     1
+
+                                                               Good               Dealer
+ Obs           acctno       actdt     Deactdt   Deactreason   Credit   Rateplan    Type    Age   Province         Sales
+
+   1    2000000000000   05JUN2000           .                    0        P1        A1      41      QC           $45.50
+   2    2000000000137   07SEP1999   03JUL2000      COMP          0        P1        B2      21      QC           $45.50
+   3    2000000000274   21APR1999           .                    1        S1        A1      20      QC           $99.99
+   4    2000000000411   14MAY1999           .                    1        P1        A1      24      QC          $610.00
+   5    2000000000548   07NOV2000   03DEC2000      CNCL          0        P1        A1      49      QC          $320.75
+   6    2000000000685   15JUN2000   26APR2000      COMP          0        S1        B2      51      ON          $150.25
+   7    2000000000822   15DEC2000           .                    0        S1        B2      28      NS           $99.99
+   8    2000000000959   14AUG1999           .                    0        P1        B2      39      NS          $610.00
+   9    2000000001096   19AUG2000   09FEB2000      MOVE          0        S1        B2      59      QC          $899.90
+  10    2000000001233   10AUG2000           .                    1        S1        B2      40      BC          $610.00
+
+
+                                               Browsing Head of Data Set         10:06 Wednesday, December 9, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        TELECOM.DETAILS        Observations          40
+                          Member Type          DATA                   Variables             10
+                          Engine               PARQUET                Indexes               0
+                          Created              12/09/2026 10:06:56    Deleted Observations  0
+                          Last Modified        12/09/2026 10:06:56    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                         Filename           ././details.parquet
+                                         Release Created    1.5.137
+                                         Host Created       LINUX
+                                         Inode Number       15532335
+                                         Access Permission  rw-r--r--
+                                         File Size (bytes)  7740
+
+
+                                               Variables in Creation Order
+
+                                      #    Variable       Type    Len    Format
+
+                                      1    acctno         Num       8    14.0
+                                      2    actdt          Num       8    DATE9.
+                                      3    Deactdt        Num       8    DATE9.
+                                      4    Deactreason    Char      5
+                                      5    GoodCredit     Num       8
+                                      6    Rateplan       Char      2
+                                      7    DealerType     Char      2
+                                      8    Age            Num       8
+                                      9    Province       Char      2
+                                     10    Sales          Num       8    DOLLAR11.2
+
+
+                                               Browsing Head of Data Set         10:06 Wednesday, December 9, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                Deactreason    Frequency
+                                                ------------------------
+                                                CNCL                  6
+                                                COMP                  7
+                                                MOVE                  4
+
+                                                 Frequency Missing = 23
+
+                                                DealerType    Frequency
+                                                -----------------------
+                                                A1                  19
+                                                B2                  21
+
+                                                 Province    Frequency
+                                                 ---------------------
+                                                 AB                 8
+                                                 BC                 6
+                                                 NS                 4
+                                                 ON                 9
+                                                 QC                13
+
+                                                GoodCredit    Frequency
+                                                -----------------------
+                                                         0          26
+                                                         1          14
+
+                                                Number of missing values         10:06 Wednesday, December 9, 2026     4
+
+                                                  The MEANS Procedure
+
+                                                  Variable      N Miss
+                                                  --------------------
+                                                  acctno             0
+                                                  actdt              0
+                                                  Deactdt           23
+                                                  GoodCredit         0
+                                                  Age                0
+                                                  Sales              0
+                                                  --------------------
+
+
+                                                Number of missing values         10:06 Wednesday, December 9, 2026     5
+
+Province  deactreason  rateplan  dealertype
+-------------------------------------------
+       0           23         0           0
+
+                                                Number of missing values         10:06 Wednesday, December 9, 2026     6
+
+                                                  The MEANS Procedure
+
+  Variable     N  N Miss        Minimum  Lower Quartile         Median  Upper Quartile        Maximum  Quartile Range
+  -------------------------------------------------------------------------------------------------------------------
+  acctno      40       0           2E12            2E12           2E12            2E12           2E12    2740.0000000
+  actdt       40       0  14269.0000000   14377.5000000  14543.0000000   14801.0000000  14959.0000000     423.5000000
+  Deactdt     17      23  14649.0000000   14726.0000000  14828.0000000   14895.0000000  14956.0000000     169.0000000
+  GoodCredit  40       0      0.0000000       0.0000000      0.0000000       1.0000000      1.0000000       1.0000000
+  Age         40       0     19.0000000      27.5000000     44.5000000      54.5000000     75.0000000      27.0000000
+  Sales       40       0     45.5000000      99.9900000    235.5000000     610.0000000    899.9000000     510.0100000
+  -------------------------------------------------------------------------------------------------------------------
+
+               Variable             Mean       Std Dev  Coeff of Variation      Lower 95%      Upper 95%
+                                                                              CL for Mean    CL for Mean
+               -----------------------------------------------------------------------------------------
+               acctno               2E12  1601.5919164        8.0079596E-8           2E12           2E12
+               actdt       14597.7000000   223.6718292           1.5322402  14526.1662786  14669.2337214
+               Deactdt     14810.0000000   104.8761174           0.7081439  14756.0776761  14863.9223239
+               GoodCredit      0.3500000     0.4830459         138.0131119      0.1955144      0.5044856
+               Age            44.0250000    16.9001403          38.3875987     38.6200729     49.4299271
+               Sales         364.9720000   328.1527293          89.9117547    260.0236657    469.9203343
+               -----------------------------------------------------------------------------------------
+
+
+                                      Number of Activated and Deactivated Accounts                                     7
+                                                                                 10:06 Wednesday, December 9, 2026
+
+Total_Accounts  Activted_Accounts  Deactvated_Accounts
+------------------------------------------------------
+            40                 23                   17
+
+                                          Earliest and Latest Activation Date    10:06 Wednesday, December 9, 2026     8
+
+Earliest_Activation_Date  Latest_Activation_Date
+------------------------------------------------
+               25JAN1999               15DEC2000

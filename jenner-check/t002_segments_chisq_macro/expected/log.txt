@@ -1,0 +1,104 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          LIBNAME TELECOM ".";
+NOTE: Library TELECOM assigned path=..
+5
+6          data telecom.Details;
+7          input acctno 1-14
+8          @15 actdt mmddyy10.
+9          @26 Deactdt mmddyy10.
+10         Deactreason $ 41-45
+11         GoodCredit 53
+12         Rateplan  $62-63
+13         DealerType $65-66
+14         Age 74 -75
+15         Province $ 80-81
+16         Sales dollar11.2
+17         ;
+18         format acctno 14.0 actdt date9. Deactdt date9. ;
+19         format Sales DOLLAR11.2;
+20         datalines;
+61         ;
+62         run;
+NOTE: DATA TELECOM.DETAILS
+
+NOTE: Processing inline DATALINES (40 lines)
+
+NOTE: The data set TELECOM.DETAILS has 40 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+63
+64         proc sort data = telecom.Details out = telecom.Data nodupkey;
+65         by Acctno;
+66         run;
+NOTE: PROC SORT data=TELECOM.DETAILS
+
+NOTE: There were 40 observations read from the data set TELECOM.DETAILS.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set TELECOM.DATA has 40 observations and 10 variables.
+NOTE: PROC SORT statement used.
+67
+68         DATA TELECOM.SEGMENTS;
+69          SET TELECOM.DATA;
+70          LENGTH AGE_GROUP $25;
+71          LENGTH SALES_GROUP $25;
+72          LENGTH PROVINCEE $25;
+73
+74          IF AGE <= 20 THEN AGE_GROUP  = "20 OR LESS";
+75          ELSE IF  21<= AGE<=40 THEN AGE_GROUP= "BETWEEN 21 & 40 ";
+76          ELSE IF 41<=AGE<=59 THEN AGE_GROUP =" BETWEEN 41 - 60";
+77          ELSE IF AGE >= 60 THEN AGE_GROUP = "60 & MORE";
+78
+79          IF SALES<100 THEN SALES_GROUP ="$100 & BELOW";
+80          ELSE IF 100 <SALES<500 THEN SALES_GROUP ="$100 - $500";
+81          ELSE IF 500 <SALES<800 THEN SALES_GROUP ="$500 - $800";
+82          ELSE IF SALES >=800 THEN SALES_GROUP="800 & ABOVE";
+83
+84         IF PROVINCE = "AB" THEN PROVINCEE = "ALBERTA";
+85         ELSE IF PROVINCE ="BC" THEN PROVINCEE ="BRITISH COLOMBIA";
+86         ELSE IF PROVINCE ="NS" THEN PROVINCEE = "NOVA SCOTIA";
+87         ELSE IF PROVINCE ="ON" THEN PROVINCEE = "ONTARIO";
+88         ELSE IF PROVINCE ="QC" THEN PROVINCEE ="QUEBEC";
+89         RUN;
+NOTE: DATA TELECOM.SEGMENTS
+
+
+NOTE: There were 40 observations read from the data set TELECOM.DATA.
+NOTE: The data set TELECOM.SEGMENTS has 40 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         PROC PRINT DATA = TELECOM.SEGMENTS (OBS = 50);
+92         RUN;
+NOTE: PROC PRINT data=TELECOM.SEGMENTS
+
+
+NOTE: There were 40 observations read from the data set TELECOM.SEGMENTS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+93
+94         TITLE "SALES BASED ON DIFFERENT AGE GROUPS";
+95         PROC FREQ DATA = TELECOM.SEGMENTS;
+96         TABLE AGE_GROUP*SALES_GROUP/CHISQ;
+97         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+98
+99         %MACRO BI_ANALYSIS_CAT_CAT (DSN = ,VAR1= , VAR2= );
+100        PROC FREQ DATA =&DSN;
+101        TITLE " RELATION BETWEEN &VAR1. AND &VAR2.";
+102        TABLE &VAR1.*&VAR2/chisq;
+103        RUN;
+104        %MEND BI_ANALYSIS_CAT_CAT;
+105
+106        %BI_ANALYSIS_CAT_CAT(DSN =TELECOM.SEGMENTS,VAR1= AGE_GROUP, VAR2 = SALES_GROUP);
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+107        %BI_ANALYSIS_CAT_CAT(DSN =TELECOM.SEGMENTS ,VAR1 =PROVINCEE , VAR2 =SALES_GROUP );
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

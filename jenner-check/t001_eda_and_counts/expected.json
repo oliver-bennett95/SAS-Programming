@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-09T10:07:10.124571Z",
+  "_captured_run_id": "r_2128d9bd900f4e8b8e4ade33870e35b8",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set TELECOM.DETAILS has 40 observations and 10 variables.",
+    "NOTE: There were 40 observations read from the data set TELECOM.DETAILS.",
+    "NOTE: 0 observations with duplicate key values were deleted.",
+    "NOTE: The data set TELECOM.DATA has 40 observations and 10 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

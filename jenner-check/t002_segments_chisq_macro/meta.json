@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_segments_chisq_macro",
+  "source_file": "Telecom Project.sas",
+  "source_blob_sha": "c3e1bc6b27124131893447b16e1bd734834f2bb9",
+  "source_commit": "c0bedc7410b837a25699056fd6b618e0ba0a7fe7",
+  "notes": "Age/sales/province segmentation DATA step, PROC FREQ CHISQ and the BI_ANALYSIS_CAT_CAT macro (PROC SGPLOT omitted); same inline mock data as t001."
+}
